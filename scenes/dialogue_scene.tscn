@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bnfxjoqh2hnhg"]
+
+[ext_resource type="Script" uid="uid://c5f8i8vbysbjv" path="res://scenes/dialogue_scene.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Box"]
+bg_color = Color(0.08, 0.08, 0.1, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0.85, 0.35)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Portrait"]
+bg_color = Color(0.18, 0.2, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.3)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="DialogueScene" type="Control" unique_id=1524329750]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="GameLayer" type="ColorRect" parent="." unique_id=162452665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.13, 0.16, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameLayer" unique_id=1403499913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameLayer/CenterContainer" unique_id=1215574929]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="GameLayer/CenterContainer/VBoxContainer" unique_id=1371709515]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Game Layer Placeholder"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="GameLayer/CenterContainer/VBoxContainer" unique_id=1931139920]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Click the dialogue box to continue."
+horizontal_alignment = 1
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=653810556]
+
+[node name="DialogueBox" type="PanelContainer" parent="DialogueLayer" unique_id=1812280554]
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.72
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_Box")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueLayer/DialogueBox" unique_id=261317745]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PortraitPanel" type="PanelContainer" parent="DialogueLayer/DialogueBox/HBoxContainer" unique_id=1211285199]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_Portrait")
+
+[node name="PortraitCenter" type="CenterContainer" parent="DialogueLayer/DialogueBox/HBoxContainer/PortraitPanel" unique_id=1162475677]
+layout_mode = 2
+
+[node name="PortraitName" type="Label" parent="DialogueLayer/DialogueBox/HBoxContainer/PortraitPanel/PortraitCenter" unique_id=192612494]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContentPanel" type="MarginContainer" parent="DialogueLayer/DialogueBox/HBoxContainer" unique_id=695649299]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 14
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueLayer/DialogueBox/HBoxContainer/ContentPanel" unique_id=1869677068]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerLabel" type="Label" parent="DialogueLayer/DialogueBox/HBoxContainer/ContentPanel/VBoxContainer" unique_id=611850657]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Aileen"
+
+[node name="ContentLabel" type="RichTextLabel" parent="DialogueLayer/DialogueBox/HBoxContainer/ContentPanel/VBoxContainer" unique_id=1424576040]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 26
+text = "Dialogue text goes here."
+fit_content = true
+
+[node name="OptionsBox" type="VBoxContainer" parent="DialogueLayer/DialogueBox/HBoxContainer/ContentPanel/VBoxContainer" unique_id=53432016]
+layout_mode = 2
+theme_override_constants/separation = 8

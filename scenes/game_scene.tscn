@@ -1,0 +1,157 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/game_scene.gd" id="1"]
+
+[node name="GameScene" type="Node3D"]
+script = ExtResource("1")
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+
+[node name="BoardRoot" type="Node3D" parent="."]
+
+[node name="UnitsRoot" type="Node3D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopPanel" type="MarginContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.05
+anchor_top = 0.03
+anchor_right = 0.95
+anchor_bottom = 0.17
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ActionBarPanel" type="PanelContainer" parent="CanvasLayer/UI/TopPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActionBarTrack" type="Control" parent="CanvasLayer/UI/TopPanel/ActionBarPanel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SidePanel" type="PanelContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 9
+anchor_left = 0.72
+anchor_top = 0.2
+anchor_right = 0.96
+anchor_bottom = 0.53
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/SidePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TurnLabel" type="Label" parent="CanvasLayer/UI/SidePanel/VBoxContainer"]
+layout_mode = 2
+text = "Waiting For Turn"
+theme_override_font_sizes/font_size = 28
+
+[node name="UnitLabel" type="Label" parent="CanvasLayer/UI/SidePanel/VBoxContainer"]
+layout_mode = 2
+text = "No Active Unit"
+theme_override_font_sizes/font_size = 22
+
+[node name="APLabel" type="Label" parent="CanvasLayer/UI/SidePanel/VBoxContainer"]
+layout_mode = 2
+text = "AP: -"
+theme_override_font_sizes/font_size = 22
+
+[node name="InfoLabel" type="RichTextLabel" parent="CanvasLayer/UI/SidePanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+bbcode_enabled = false
+fit_content = true
+scroll_active = false
+text = ""
+
+[node name="BottomPanel" type="MarginContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.05
+anchor_top = 0.74
+anchor_right = 0.95
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="CommandPanel" type="PanelContainer" parent="CanvasLayer/UI/BottomPanel/HBoxContainer"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/CommandPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MoveButton" type="Button" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/CommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "Move"
+
+[node name="SkillButton" type="Button" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/CommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "Skills"
+
+[node name="PauseButton" type="Button" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/CommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "Pause Turn"
+
+[node name="EndTurnButton" type="Button" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/CommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "End Turn"
+
+[node name="SkillPanel" type="PanelContainer" parent="CanvasLayer/UI/BottomPanel/HBoxContainer"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/SkillPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StrikeButton" type="Button" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/SkillPanel/VBoxContainer"]
+layout_mode = 2
+text = "Strike (1 AP)"
+
+[node name="CancelSkillButton" type="Button" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/SkillPanel/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="MessagePanel" type="PanelContainer" parent="CanvasLayer/UI/BottomPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MessageLabel" type="Label" parent="CanvasLayer/UI/BottomPanel/HBoxContainer/MessagePanel"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+autowrap_mode = 3
+text = "Battle log"
+vertical_alignment = 1
+
+[node name="BannerLabel" type="Label" parent="CanvasLayer/UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.36
+anchor_top = 0.43
+anchor_right = 0.64
+anchor_bottom = 0.57
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 72
+text = "Victory"

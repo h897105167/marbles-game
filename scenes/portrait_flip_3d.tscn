@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://t30ctmi4un2a"]
+
+[ext_resource type="Script" uid="uid://b7gy1lxblbqk8" path="res://scenes/portrait_flip_3d.gd" id="1"]
+
+[node name="PortraitFlip3D" type="Node3D" unique_id=1288088570]
+script = ExtResource("1")
+image_paths = PackedStringArray("res://assets/characters/7.png", "res://assets/characters/5.png", "res://assets/characters/11.png")
+transition_mode = 1
+transition_duration = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2023354403]
+transform = Transform3D(1, 0, 0, 0, 0.59017587, 0.8072747, 0, -0.8072747, 0.59017587, 0, 1.213175, 1.0916643)
+current = true
+
+[node name="CurrentRoot" type="Node3D" parent="." unique_id=1866729543]
+
+[node name="Card" type="MeshInstance3D" parent="CurrentRoot" unique_id=2092085626]
+
+[node name="Outline" type="MeshInstance3D" parent="CurrentRoot" unique_id=2092085627]
+
+[node name="NextRoot" type="Node3D" parent="." unique_id=1866729544]
+
+[node name="Card" type="MeshInstance3D" parent="NextRoot" unique_id=1466286372]
+
+[node name="Outline" type="MeshInstance3D" parent="NextRoot" unique_id=1466286373]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1107496205]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=878070823]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/UI" unique_id=1161676547]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.03
+anchor_right = 0.45
+anchor_bottom = 0.13
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer/UI/Panel" unique_id=1392218623]
+layout_mode = 2
+text = "Click anywhere to advance to the next image."

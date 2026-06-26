@@ -1,0 +1,62 @@
+[
+  {
+	"speaker": "Aileen",
+	"portrait_color": "#5E8CFF",
+	"text": "I heard the system was ready, so I came to test the dialogue scene.",
+	"options": []
+  },
+  {
+	"speaker": "Mira",
+	"portrait_color": "#FF8A65",
+	"text": "It is. The UI reads this JSON file and shows the lines one by one.",
+	"options": []
+  },
+  {
+	"speaker": "Aileen",
+	"portrait_color": "#5E8CFF",
+	"text": "Good. Then let's check the branch logic. What should we do next?",
+	"options": [
+	  {
+		"label": "Inspect the route",
+		"next": 3
+	  },
+	  {
+		"label": "Trust the script",
+		"next": 5
+	  }
+	]
+  },
+  {
+	"speaker": "Mira",
+	"portrait_color": "#FF8A65",
+	"text": "If we inspect it, we can confirm the flow is correct before shipping.",
+	"options": []
+  },
+  {
+	"speaker": "Aileen",
+	"portrait_color": "#5E8CFF",
+	"text": "That is a safer choice. We should verify each branch and keep the story readable.",
+	"options": []
+  },
+  {
+	"speaker": "Mira",
+	"portrait_color": "#FF8A65",
+	"text": "If you prefer speed, we can still move forward and refine later.",
+	"options": [
+	  {
+		"label": "Go back",
+		"next": 3
+	  },
+	  {
+		"label": "Continue",
+		"next": 6
+	  }
+	]
+  },
+  {
+	"speaker": "Aileen",
+	"portrait_color": "#5E8CFF",
+	"text": "Perfect. The dialogue now has two characters and multiple branches.",
+	"options": []
+  }
+]
